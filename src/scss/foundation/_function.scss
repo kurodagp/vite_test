@@ -1,0 +1,47 @@
+@use "sass:math";
+@use "sass:map";
+
+// @function vw($px, $width: 390) {
+//   @return math.div($px, $width) * 100vw;
+// }
+
+@function vw($px) {
+  @return calc(( 100vw / var(--vw-base) ) * $px);
+}
+
+@function px($pxSize) {
+  @return $pxSize * 0.1 + rem;
+}
+
+@function ls($size) {
+  @return #{ math.div($size, 1000) }em;
+}
+
+@function font-clamp($size) {
+  @return clamp( px( $size * 0.75 ), vw($size), px( $size * 1.15) )
+}
+
+$breakpoints: (
+  small: "480px",
+  medium: "768px",
+  x-medium: "1024px",
+  large: "1120px",
+  x-large: "1300px",
+  extend: "1400px",
+);
+
+@mixin mq($bp1: 'medium', $mode:"lt", $bp2: 'large') {
+  @if $mode == "gt" {
+    @media all and (min-width: #{ map.get($breakpoints, $bp1) } ) {
+      @content;
+    }
+  } @else if $mode =="lt" {
+    @media not all and (min-width: #{ map.get($breakpoints, $bp1) } ) {
+      @content;
+    }
+  } @else if $mode =="range" {
+    @media screen and (min-width: #{ map.get($breakpoints, $bp1) }) and ( not ( min-width: #{ map.get($breakpoints, $bp2) })) {
+      @content;
+    }
+  }
+}

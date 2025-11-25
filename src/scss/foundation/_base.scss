@@ -1,0 +1,64 @@
+@use './function' as *;
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Outfit:wght@400;600;700&display=swap');
+
+:root {
+  --font-jpn: 'Noto Sans JP', 'Noto Sans CJK JP', sans-serif; // R: 400, M: 500, SB: 600, B: 700
+  --font-eng: "Outfit", sans-serif;
+  --color-main: #e50c36;
+  --transition: 300ms;
+  --header-height: 10rem;
+  --z-backface: -1;
+  --z-bottom: 0;
+  --z-lower: 2;
+  --z-middle: 4;
+  --z-upper: 8;
+  --z-top: 16;
+  --z-overlay: 32;
+  --vw-base: 1720;
+  font-size: 62.5%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 10rem;
+  
+  @include mq(medium, lt) {
+    scroll-padding-top: vw(50);
+    --vw-base: 390;
+  }
+}
+
+body {
+  max-width: 100%;
+  color: #333;
+  font-size: 1.6rem;
+  font-weight: normal;
+  font-display: swap;
+  font-family: var(--font-jpn);
+  background-color: #fff;
+
+  &.is-locked {
+    @include mq(medium, lt) {
+      overflow: hidden;
+    }
+  }
+
+  &.is-modal-open {
+    overflow: hidden;
+  }
+
+  // &::after {
+  //   content: "";
+  //   position: fixed;
+  //   inset: 0;
+  //   width: 100%;
+  //   height: 100%;
+  //   z-index: var(--z-overlay);
+  //   background-color: #fff;
+  //   pointer-events: none;
+  //   transition-property: opacity;
+  //   transition-duration: 600ms;
+  // }
+
+  // &.is-loaded::after {
+  //   pointer-events: none;
+  //   opacity: 0;
+  // }
+}
